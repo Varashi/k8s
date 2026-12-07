@@ -1,49 +1,9 @@
 # Static, pre-provisioned iSCSI volume for the PMS config (SQLite needs block
-# semantics; vSAN-iSCSI keeps it HA without the vsphere-csi detach-from-dead-host
-# deadlock that strands a passthrough-GPU node's RWO VMDK on a host crash).
-# Backed by a vSAN iSCSI LUN, attached via democratic-csi node-manual.
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: plex-test-config-iscsi
-spec:
-  capacity:
-    storage: 30Gi
-  accessModes: [ReadWriteOnce]
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: ""
-  claimRef:
-    namespace: plex-test
-    name: plex-test-config-iscsi
-  csi:
-    driver: org.democratic-csi.node-manual
-    readOnly: false
-    fsType: ext4
-    volumeHandle: plex-test-config-iscsi
-    volumeAttributes:
-      node_attach_driver: iscsi
-      provisioner_driver: node-manual
-      portal: "10.5.1.11:3260"
-      iqn: "iqn.1998-01.com.vmware:520d04f64ce53925-90b760c9dcf79bf5"
-      lun: "1"
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: plex-test-config-iscsi
-  namespace: plex-test
-spec:
-  accessModes: [ReadWriteOnce]
-  storageClassName: ""
-  volumeName: plex-test-config-iscsi
-  resources:
-    requests:
-      storage: 30Gi
----
-# v2: own iSCSI target (one LUN per target) + ext4 MMP (#335). democratic-csi's
-# NodeUnstageVolume logs out of the whole target, so a target shared with prod
-# PMS let one unstage pull the other's disk. The v1 PV/PVC above (shared target,
-# LUN 1) is kept, unused, as rollback until the old LUN is removed.
+# semantics; vSAN-iSCSI avoids the vsphere-csi detach-from-dead-host deadlock
+# that strands a passthrough-GPU node's RWO VMDK on a host crash).
+# Own iSCSI target, one LUN per target, ext4 MMP on the filesystem (#335):
+# democratic-csi's NodeUnstageVolume logs out of the whole target, so a target
+# shared with prod PMS let one unstage pull the other's disk.
 apiVersion: v1
 kind: PersistentVolume
 metadata:
