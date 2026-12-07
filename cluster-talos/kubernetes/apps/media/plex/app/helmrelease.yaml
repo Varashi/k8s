@@ -257,7 +257,11 @@ spec:
               # Encoder choice (h264_vaapi vs hevc_vaapi) is driven by
               # PMS argv — Plex picks libx264/libx265 per session, the
               # worker maps 1:1 to the VAAPI variant.
-              WORKER_DUMP_ARGV: "1"
+              # Off since 2026-12-07: prod captures were ~100% PMS loudness
+              # analysis (no new playback shapes) and grew ~15k files/hour.
+              # plex-test keeps capturing. Set "1" to re-enable; the corpus
+              # dir/mount below stay in place.
+              WORKER_DUMP_ARGV: "0"
               # Corpus lives OUTSIDE /transcode: LSIO's init-plex-chown runs a
               # recursive chown over Plex's TranscoderTempDirectory on every PMS
               # start, and ~1M corpus files there made PMS boot take 5+ min.
