@@ -178,7 +178,7 @@ spec:
               # volume (weeks of retention) vs worker pod logs which
               # are ephemeral and ~3-4h max in practice. Pairs with
               # WORKER_DUMP_ARGV on the worker DS for the live JSON
-              # corpus written to /transcode/_argv-corpus.
+              # corpus written to /argv-corpus (WORKER_ARGV_CORPUS_DIR).
               SCALEPLEX_DUMP_ARGV: "1"
             resources:
               requests:
@@ -291,6 +291,10 @@ spec:
               # renders via libass under a process-wide mutex with a
               # pre-graph chunk buffer (Phase 2b).
               WORKER_DUMP_ARGV: "1"
+              # Corpus lives OUTSIDE /transcode: LSIO's init-plex-chown runs a
+              # recursive chown over Plex's TranscoderTempDirectory on every PMS
+              # start, and ~1M corpus files there made PMS boot take 5+ min.
+              WORKER_ARGV_CORPUS_DIR: /argv-corpus
             probes:
               liveness: {enabled: true, custom: true, spec: {httpGet: {path: /healthz, port: 3501}, periodSeconds: 10, failureThreshold: 3}}
               readiness: {enabled: true, custom: true, spec: {httpGet: {path: /readyz, port: 3501}, periodSeconds: 2, failureThreshold: 60}}
@@ -497,6 +501,16 @@ spec:
           worker:
             app:
               - path: /transcode
+      argv-corpus:
+        # scaleplex worker argv captures (WORKER_DUMP_ARGV). Sibling of the
+        # transcode dir on the same export, mounted by the worker only.
+        type: nfs
+        server: ${SECRET_NFS_HOST}.${SECRET_DOMAIN}
+        path: /mnt/SSD/mediapool/scaleplex-argv-corpus/plex-test
+        advancedMounts:
+          worker:
+            app:
+              - path: /argv-corpus
       media:
         type: nfs
         server: ${SECRET_NFS_HOST}.${SECRET_DOMAIN}
