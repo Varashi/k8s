@@ -36,7 +36,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 5.3.0
+      version: 5.4.0
       interval: 30m
       sourceRef:
         kind: HelmRepository
@@ -120,7 +120,7 @@ spec:
           app:
             image:
               repository: ghcr.io/linuxserver/plex
-              tag: 1.43.5.11079-b3b13e506-ls331
+              tag: 1.43.6.11212-fa660d0cd-ls337
             env:
               TZ: Europe/Brussels
               VERSION: docker
