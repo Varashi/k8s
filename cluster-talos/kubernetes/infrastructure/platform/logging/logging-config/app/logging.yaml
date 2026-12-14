@@ -68,7 +68,7 @@ spec:
     # Operator 6.9.0 default: <operator-version>-full (same loginsight 1.4.2).
     image:
       repository: ghcr.io/kube-logging/logging-operator/fluentd
-      tag: 6.9.0-full@sha256:49c3582940ad7c4770f27469241e40e4d5e33ecba084995d85f0925e0802fb79
+      tag: 6.10.0-full@sha256:07ce8d84a2e5428d91aab37c10afb19f964996052e298f5ea70605ed76da0817
       pullPolicy: IfNotPresent
     # HA: 2 replicas. Fluent Bit's forward output round-robins, so
     # losing one Fluentd pod doesn't drop logs.
