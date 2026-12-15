@@ -64,7 +64,7 @@ spec:
             image:
               repository: ghcr.io/connorgallopo/tracearr
               # Pinned (was :latest, frozen at 1.4.28 by spegel tag resolution). 2.x = separate reviewed upgrade.
-              tag: 3.1.6@sha256:0e76300f738306b91f253fb7972467d4f3fa741d0fc013a66e84400686a58419
+              tag: 3.3.3@sha256:9c5e8eda9bf4e7578b5d46fc88a2d33394ec33aec29115d7aed5d18fc38f01cb
             envFrom:
               - secretRef:
                   name: tracearr-secrets
