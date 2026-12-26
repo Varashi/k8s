@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 5.3.0
+      version: 5.4.0
       interval: 30m
       sourceRef:
         kind: HelmRepository
@@ -33,7 +33,7 @@ spec:
           app:
             image:
               repository: docker.io/smtp2graph/smtp2graph
-              tag: v1.1.5
+              tag: v1.1.6
             probes:
               liveness:
                 enabled: true

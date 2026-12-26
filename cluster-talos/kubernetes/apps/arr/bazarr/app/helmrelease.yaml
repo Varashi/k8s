@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 5.3.0
+      version: 5.4.0
       sourceRef:
         kind: HelmRepository
         name: bjw-s
@@ -52,7 +52,7 @@ spec:
               repository: ghcr.io/home-operations/bazarr
               # whisperai.py is overridden by ./whisperai.py (bazarr-patches);
               # re-copy it from the new image and re-apply the patch on upgrade
-              tag: 1.6.2
+              tag: 1.6.3
               pullPolicy: IfNotPresent
             env:
               TZ: Europe/Brussels
@@ -87,7 +87,7 @@ spec:
           app:
             image:
               repository: python
-              tag: 3.15.2-slim@sha256:e97b88e416c3c01eb427b21fd8cd3ebf006e6ee38afcfcc3cae1c54ee2ab0a75
+              tag: 3.15.3-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
               pullPolicy: IfNotPresent
             command: ["python3", "-u", "/scripts/subtitle-lang-rename.py"]
             env:
